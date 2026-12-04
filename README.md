@@ -65,10 +65,31 @@ Enquanto o Selection Sort serviu como base para análise de algoritmos quadráti
 
 ### Pré-requisitos
 * Python 3.x
-* Matplotlib (para visualização dos resultados)
+* Matplotlib e NumPy (para os gráficos)
 * GCC
 
 ### Instalação e Uso
+
 1. Clone o repositório:
    ```bash
-   git clone [https://github.com/Mtheusgs/MatheusGarcia_LuccasVieira_ws_AA_RR_2026.git](https://github.com/Mtheusgs/MatheusGarcia_LuccasVieira_ws_AA_RR_2026.git)
+   git clone https://github.com/Mtheusgs/MatheusGarcia_LuccasVieira_ws_AA_RR_2026.git
+   cd MatheusGarcia_LuccasVieira_ws_AA_RR_2026
+   ```
+
+2. Compile as duas implementações (o nome `.exe` é o que o script espera, e funciona também no Linux e no macOS):
+   ```bash
+   gcc -O2 Impl_Selection/selection.c -o Impl_Selection/selection.exe
+   gcc -O2 Impl_QuickSort/quickSortOtm.c -o Impl_QuickSort/quickSortOtm.exe
+   ```
+
+3. Rode a bateria de testes. Sem argumento, o script usa o Quick Sort; para o Selection Sort, passe o binário:
+   ```bash
+   python program/script_run.py
+   python program/script_run.py Impl_Selection/selection.exe
+   ```
+   Cada arquivo de `inputs/` roda 13 vezes, e o resultado vai para `run_exe_data.log`.
+
+4. Gere os gráficos. Os tempos já estão copiados dos logs para dentro do script (`graficos_impl/graficos_impl.py`); para usar uma execução nova, atualize os valores nele:
+   ```bash
+   python graficos_impl/graficos_impl.py
+   ```
